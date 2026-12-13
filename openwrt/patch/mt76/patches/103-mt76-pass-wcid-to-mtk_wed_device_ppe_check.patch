@@ -1,0 +1,40 @@
+From: sbwml <admin@cooluc.com>
+Subject: [PATCH] wifi: mt76: pass wcid to mtk_wed_device_ppe_check
+
+Linux 6.18.67 updated mtk_wed_device_ppe_check() to require a 5th
+argument (_wcid) for PPE flow tracking per station. Pass the station's
+WCID index in mt7915 and mt7996.
+
+--- a/mt7915/mac.c
++++ b/mt7915/mac.c
+@@ -256,7 +256,8 @@ mt7915_wed_check_ppe(struct mt7915_dev *
+ 
+ 	mtk_wed_device_ppe_check(&dev->mt76.mmio.wed, skb,
+ 				 FIELD_GET(MT_DMA_PPE_CPU_REASON, info),
+-				 FIELD_GET(MT_DMA_PPE_ENTRY, info));
++				 FIELD_GET(MT_DMA_PPE_ENTRY, info),
++				 msta->wcid.idx);
+ }
+ 
+ static int
+--- a/mt7996/mac.c
++++ b/mt7996/mac.c
+@@ -385,6 +385,7 @@ mt7996_wed_check_ppe(struct mt7996_dev *
+ 		     struct mt7996_sta *msta, struct sk_buff *skb,
+ 		     u32 info)
+ {
++	struct mt76_rx_status *status = (struct mt76_rx_status *)skb->cb;
+ 	struct ieee80211_vif *vif;
+ 	struct wireless_dev *wdev;
+ 
+@@ -404,7 +405,9 @@ mt7996_wed_check_ppe(struct mt7996_dev *
+ 
+ 	mtk_wed_device_ppe_check(&dev->mt76.mmio.wed, skb,
+ 				 FIELD_GET(MT_DMA_PPE_CPU_REASON, info),
+-				 FIELD_GET(MT_DMA_PPE_ENTRY, info));
++				 FIELD_GET(MT_DMA_PPE_ENTRY, info),
++				 status->wcid ? status->wcid->idx :
++						msta->deflink.wcid.idx);
+ }
+ 
+ static int

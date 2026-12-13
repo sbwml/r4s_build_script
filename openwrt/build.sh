@@ -488,10 +488,10 @@ if [ "$platform" = "x86_64" ]; then
             cp -a bin/packages/x86_64/base/*modemband*.apk $kmodpkg_name/ || true
             cp -a bin/packages/x86_64/base/*sms-tool*.apk $kmodpkg_name/ || true
             cp -a bin/packages/x86_64/base/*quectel*.apk $kmodpkg_name/ || true
-            cp -a bin/packages/aarch64_generic/base/natflow*.apk $kmodpkg_name/ || true
-            cp -a bin/packages/aarch64_generic/base/appfilter*.apk $kmodpkg_name/ || true
-            cp -a bin/packages/aarch64_generic/base/luci-app-oaf*.apk $kmodpkg_name/ || true
-            cp -a bin/packages/aarch64_generic/base/luci-i18n-oaf*.apk $kmodpkg_name/ || true
+            cp -a bin/packages/x86_64/base/natflow*.apk $kmodpkg_name/ || true
+            cp -a bin/packages/x86_64/base/appfilter*.apk $kmodpkg_name/ || true
+            cp -a bin/packages/x86_64/base/luci-app-oaf*.apk $kmodpkg_name/ || true
+            cp -a bin/packages/x86_64/base/luci-i18n-oaf*.apk $kmodpkg_name/ || true
         }
         [ "$ENABLE_DPDK" = "y" ] && {
             cp -a bin/packages/x86_64/base/*dpdk*.apk $kmodpkg_name/ || true

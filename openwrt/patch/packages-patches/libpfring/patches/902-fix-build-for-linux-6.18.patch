@@ -4,7 +4,7 @@
  /* ************************************* */
  
  /* Bind to a device */
-+#if(LINUX_VERSION_CODE >= KERNEL_VERSION(6,18,0))
++#if(LINUX_VERSION_CODE >= KERNEL_VERSION(6,19,0))
 +static int ring_bind(struct socket *sock, struct sockaddr_unsized *sa, int addr_len)
 +#else
  static int ring_bind(struct socket *sock, struct sockaddr *sa, int addr_len)
