@@ -12,7 +12,7 @@ KERNEL_VERSION=$(curl -s https://www.kernel.org/releases.json \
   | tail -n1)
 
 # 从自建镜像获取对应 tar.xz 的 SHA256
-KERNEL_HASH=$(curl -s https://us.cooluc.com/kernel/v6.x/sha256sums.asc \
+KERNEL_HASH=$(curl -s https://cdn.kernel.org/pub/linux/kernel/v6.x/sha256sums.asc \
   | grep "linux-$KERNEL_VERSION.tar.xz" \
   | awk '{print $1}')
 

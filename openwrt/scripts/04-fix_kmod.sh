@@ -39,10 +39,6 @@ pushd feeds/packages/libs/libpfring/patches
   curl -Os $mirror/openwrt/patch/packages-patches/libpfring/patches/902-fix-build-for-linux-6.18.patch
 popd
 
-# nat46
-mkdir -p package/kernel/nat46/patches
-curl -s $mirror/openwrt/patch/packages-patches/nat46/102-fix-build-with-kernel-6.18.patch > package/kernel/nat46/patches/102-fix-build-with-kernel-6.18.patch
-
 # openvswitch
 sed -i '/ovs_kmod_openvswitch_depends/a\\t\ \ +kmod-sched-act-sample \\' feeds/packages/net/openvswitch/Makefile
 
